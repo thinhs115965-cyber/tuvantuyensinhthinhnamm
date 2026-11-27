@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cổng Tra Cứu Điểm Chuẩn Đại Học Công Lập TP.HCM (2023 - 2026)</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Google Fonts: Be Vietnam Pro & Inter -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Font Awesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<script>
+tailwind.config = {
+theme: {
+extend: {
+fontFamily: {
+sans: ['"Be Vietnam Pro"', 'Inter', 'sans-serif'],
+},
+colors: {
+navy: {
+950: '#0a1d35',
+900: '#0F2A4A',
+800: '#163861',
+},
+academic: {
+600: '#1D4ED8',
+700: '#1e40af',
+50: '#eff6ff',
+},
+ai: {
+600: '#D97706',
+700: '#b45309',
+50: '#fffbeb',
+}
+}
+}
+}
+}
+</script>
+<style>
+/* Tùy chỉnh thanh cuộn mượt mà cho bảng dữ liệu /
+::-webkit-scrollbar {
+width: 6px;
+height: 6px;
+}
+::-webkit-scrollbar-track {
+background: #f1f5f9;
+border-radius: 8px;
+}
+::-webkit-scrollbar-thumb {
+background: #cbd5e1;
+border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+background: #94a3b8;
+}
+.fade-in {
+animation: fadeIn 0.25s ease-out forwards;
+}
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(6px); }
+to { opacity: 1; transform: translateY(0); }
+}
+/ Thanh trượt giả lập AI */
+input[type="range"].ai-slider {
+-webkit-appearance: none;
+appearance: none;
+background: #e2e8f0;
+height: 6px;
+border-radius: 999px;
+}
+input[type="range"].ai-slider::-webkit-slider-thumb {
+-webkit-appearance: none;
+appearance: none;
+width: 18px;
+height: 18px;
+border-radius: 50%;
+background: #D97706;
+cursor: pointer;
+border: 2px solid #fff;
+box-shadow: 0 2px 5px rgba(217, 119, 6, 0.4);
+}
+</style>
+</head>
+<body class="bg-[#f8fafc] text-slate-800 antialiased selection:bg-[#1D4ED8] selection:text-white">
+
+<!-- HEADER & HERO SECTION -->
+<header class="bg-gradient-to-br from-[#0F2A4A] via-[#153963] to-[#1D4ED8] text-white shadow-lg">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-7">
+<div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+<div>
+<div class="flex flex-wrap items-center gap-2 mb-2.5">
+<span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-100 text-xs font-medium">
+<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+Dữ liệu 2023 – 2026
+</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-200 text-xs font-semibold">
+<i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i>
+Tích hợp Gemini AI Dự báo 2027
+</span>
+</div>
+<h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+Cổng Tra Cứu & Chẩn Đoán Điểm Chuẩn ĐH Công Lập TP.HCM
+</h1>
+<p class="mt-1.5 text-sm text-blue-100/90 max-w-2xl">
+Đối chiếu lịch sử điểm chuẩn 16 trường ĐH công lập tại TP.HCM, mô phỏng biến động phổ điểm – chỉ tiêu và tư vấn chiến thuật nguyện vọng 2027 bằng AI.
+</p>
+</div>
+
+<!-- Thanh công cụ quản trị & tiện ích Google Sites -->
+<div class="flex flex-wrap items-center gap-2 shrink-0">
+<button onclick="toggleSmartParserModal(true)"
+class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-[#D97706] to-amber-500 hover:from-amber-600 hover:to-amber-500 text-white font-semibold text-xs sm:text-sm shadow-md shadow-amber-900/20 transition active:scale-95 cursor-pointer">
+<i class="fa-solid fa-robot"></i>
+<span>AI Nhập liệu</span>
+</button>
+<button onclick="toggleApiKeyModal(true)" title="Cấu hình Gemini API Key khi nhúng Google Sites"
+class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 border border-amber-400/30 font-medium text-xs sm:text-sm transition cursor-pointer">
+<i class="fa-solid fa-key"></i>
+<span class="hidden sm:inline">API Key</span>
+</button>
+<button id="btnCopyEmbed" onclick="copyFullHtmlToClipboard()"
+class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white text-[#0F2A4A] hover:bg-blue-50 font-semibold text-xs sm:text-sm shadow-sm transition active:scale-95 cursor-pointer">
+<i class="fa-solid fa-code text-[#1D4ED8]"></i>
+<span>Xuất mã Google Sites</span>
+</button>
+<button onclick="toggleGuideModal(true)" title="Hướng dẫn nhúng vào Google Sites"
+class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 text-sm transition cursor-pointer">
+<i class="fa-regular fa-circle-question"></i>
+</button>
+</div>
+</div>
+
+<!-- NAVIGATION TABS (CHUYỂN ĐỔI GIỮA TRA CỨU & DỰ BÁO AI 2027) -->
+<div class="mt-6 pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-3">
+<div class="inline-flex p-1 rounded-xl bg-[#0a1d35]/70 border border-white/10">
+<button id="tabBtnLookup" onclick="switchMainTab('lookup')"
+class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-[#0F2A4A] shadow-xs transition flex items-center gap-2 cursor-pointer">
+<i class="fa-solid fa-table-list text-[#1D4ED8]"></i>
+<span>Tra cứu điểm chuẩn (2023–2026)</span>
+</button>
+<button id="tabBtnPredict" onclick="switchMainTab('predict')"
+class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-blue-100 hover:text-white transition flex items-center gap-2 cursor-pointer">
+<i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i>
+<span>Dự báo & Chẩn đoán 2027</span>
+</button>
+</div>
+
+<div class="text-xs text-blue-200 flex items-center gap-2">
+<i class="fa-solid fa-database text-amber-400"></i>
+<span>Đang lưu trữ <strong id="headerTotalRecords" class="text-white">0</strong> mã ngành xét tuyển</span>
+</div>
+</div>
+</div>
+</header>
+
+<!-- ===================================================================== -->
+<!-- VIEW 1: TRA CỨU ĐIỂM CHUẨN LỊCH SỬ (2023 - 2026) -->
+<!-- ===================================================================== -->
+<main id="viewLookup" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+<!-- BỘ LỌC & TÌM KIẾM THÔNG MINH -->
+<section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-6">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2">
+<i class="fa-solid fa-sliders text-[#1D4ED8]"></i> Bộ lọc tra cứu thông minh
+</h2>
+<button onclick="resetFilters()" class="text-xs font-medium text-[#1D4ED8] hover:text-blue-800 hover:underline flex items-center gap-1 cursor-pointer">
+<i class="fa-solid fa-rotate-left"></i> Đặt lại bộ lọc
+</button>
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5">
+<div class="sm:col-span-2 lg:col-span-4 relative">
+<label class="block text-xs font-semibold text-slate-600 mb-1">Tìm kiếm ngành / Mã ngành / Trường</label>
+<div class="relative">
+<i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+<input type="text" id="searchInput" oninput="applyFilters()"
+placeholder="VD: Khoa học máy tính, Y khoa, Ngoại thương, QSB..."
+class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-[#1D4ED8] transition">
+</div>
+</div>
+
+<div class="lg:col-span-4">
+<label class="block text-xs font-semibold text-slate-600 mb-1">Trường Đại học công lập</label>
+<select id="schoolFilter" onchange="applyFilters()"
+class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-[#1D4ED8] transition">
+<option value="ALL">Tất cả các trường ĐH công lập tại TP.HCM</option>
+</select>
+</div>
+
+<div class="lg:col-span-4">
+<label class="block text-xs font-semibold text-slate-600 mb-1">Nhóm ngành đào tạo</label>
+<select id="groupFilter" onchange="applyFilters()"
+class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-[#1D4ED8] transition">
+<option value="ALL">Tất cả nhóm ngành</option>
+<option value="Kỹ thuật - Công nghệ">Kỹ thuật - Công nghệ - IT</option>
+<option value="Kinh tế - Quản trị - Luật">Kinh tế - Quản trị - Luật</option>
+<option value="Y - Dược">Y - Dược - Sức khỏe</option>
+<option value="Sư phạm - Ngôn ngữ - Xã hội">Sư phạm - Ngôn ngữ - Xã hội</option>
+</select>
+</div>
+
+<div class="lg:col-span-3">
+<label class="block text-xs font-semibold text-slate-600 mb-1">Năm xét tiêu chuẩn</label>
+<select id="yearFilter" onchange="applyFilters()"
+class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-[#1D4ED8] transition">
+<option value="2026" selected>Năm 2026 (Mới nhất)</option>
+<option value="2025">Năm 2025</option>
+<option value="2024">Năm 2024</option>
+<option value="2023">Năm 2023</option>
+</select>
+</div>
+
+<div class="lg:col-span-3">
+<label class="block text-xs font-semibold text-slate-600 mb-1">Phương thức xét tuyển</label>
+<select id="methodFilter" onchange="applyFilters()"
+class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-[#1D4ED8] transition">
+<option value="ALL">Tất cả phương thức</option>
+<option value="Điểm thi THPT">Điểm thi tốt nghiệp THPT (Thang 30)</option>
+<option value="Đánh giá năng lực ĐHQG">Đánh giá năng lực ĐHQG-HCM (Thang 1200)</option>
+<option value="Học bạ">Xét học bạ THPT (Thang 30)</option>
+</select>
+</div>
+
+<div class="sm:col-span-2 lg:col-span-6">
+<label class="block text-xs font-semibold text-slate-600 mb-1">
+Nhập khoảng điểm của bạn (Lọc ngành <span class="text-emerald-600 font-bold">"Đậu dự kiến"</span> theo năm đã chọn)
+</label>
+<div class="flex items-center gap-2">
+<input type="number" step="0.1" id="minScoreInput" oninput="applyFilters()" placeholder="Từ điểm (VD: 22.0)"
+class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-[#1D4ED8] transition">
+<span class="text-slate-400 font-medium">—</span>
+<input type="number" step="0.1" id="maxScoreInput" oninput="applyFilters()" placeholder="Đến điểm (VD: 27.5)"
+class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-[#1D4ED8] transition">
+</div>
+</div>
+</div>
+</section>
+
+<!-- SUMMARY CARDS -->
+<section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-blue-50 text-[#1D4ED8] flex items-center justify-center text-xl shrink-0">
+<i class="fa-solid fa-graduation-cap"></i>
+</div>
+<div>
+<p class="text-xs font-medium text-slate-500">Số ngành phù hợp bộ lọc</p>
+<p id="statTotalMajors" class="text-2xl font-bold text-[#0F2A4A] mt-0.5">0</p>
+</div>
+</div>
+
+<div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl shrink-0">
+<i class="fa-solid fa-arrow-trend-up"></i>
+</div>
+<div>
+<p class="text-xs font-medium text-slate-500">Điểm chuẩn cao nhất (<span class="activeYearLabel">2026</span>)</p>
+<p id="statMaxScore" class="text-2xl font-bold text-emerald-700 mt-0.5">--</p>
+</div>
+</div>
+
+<div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-amber-50 text-[#D97706] flex items-center justify-center text-xl shrink-0">
+<i class="fa-solid fa-bullseye"></i>
+</div>
+<div>
+<p class="text-xs font-medium text-slate-500">Điểm chuẩn thấp nhất (<span class="activeYearLabel">2026</span>)</p>
+<p id="statMinScore" class="text-2xl font-bold text-amber-700 mt-0.5">--</p>
+</div>
+</div>
+</section>
+
+<!-- BẢNG DỮ LIỆU TRA CỨU CHI TIẾT -->
+<section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+<div class="p-4 sm:px-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+<div>
+<h3 class="text-base font-bold text-[#0F2A4A]">Danh sách điểm chuẩn chi tiết</h3>
+<p class="text-xs text-slate-500 mt-0.5">Nhấn vào bất kỳ ngành nào để xem biểu đồ 2023–2027 và chạy <span class="text-[#D97706] font-semibold">AI Chẩn đoán & Tư vấn nguyện vọng</span></p>
+</div>
+
+<div class="flex items-center gap-2">
+<label for="sortSelect" class="text-xs font-medium text-slate-500 whitespace-nowrap">Sắp xếp theo:</label>
+<select id="sortSelect" onchange="applyFilters()"
+class="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#1D4ED8]">
+<option value="default">Mặc định theo trường</option>
+<option value="score_desc">Điểm chuẩn năm chọn: Cao → Thấp</option>
+<option value="score_asc">Điểm chuẩn năm chọn: Thấp → Cao</option>
+<option value="trend_desc">Mức tăng 2025 → 2026 nhiều nhất</option>
+</select>
+</div>
+</div>
+
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50/90 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+<th class="py-3.5 px-4 sm:px-6">Trường Đại học</th>
+<th class="py-3.5 px-3">Mã & Tên ngành</th>
+<th class="py-3.5 px-3 hidden md:table-cell">Tổ hợp / Phương thức</th>
+<th class="py-3.5 px-3 text-right">2024</th>
+<th class="py-3.5 px-3 text-right">2025</th>
+<th class="py-3.5 px-3 text-right bg-blue-50/50 text-[#1D4ED8]">2026</th>
+<th class="py-3.5 px-3 text-right bg-amber-50/60 text-[#D97706]">Dự báo 2027</th>
+<th class="py-3.5 px-4 sm:px-6 text-center">Xu hướng & AI</th>
+</tr>
+</thead>
+<tbody id="tableBody" class="divide-y divide-slate-100 text-sm">
+<!-- Render bởi JS -->
+</tbody>
+</table>
+</div>
+
+<div id="emptyState" class="hidden py-12 px-4 text-center">
+<div class="w-14 h-14 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3 text-2xl">
+<i class="fa-regular fa-folder-open"></i>
+</div>
+<h4 class="text-base font-bold text-slate-700">Không tìm thấy ngành học phù hợp</h4>
+<p class="text-xs text-slate-500 mt-1 max-w-md mx-auto">
+Thử điều chỉnh lại từ khóa tìm kiếm, khoảng điểm hoặc đặt lại bộ lọc để xem toàn bộ danh sách các trường công lập tại TP.HCM.
+</p>
+<button onclick="resetFilters()" class="mt-4 px-4 py-2 rounded-xl bg-[#1D4ED8] text-white text-xs font-semibold hover:bg-blue-800 transition cursor-pointer">
+Xóa toàn bộ bộ lọc
+</button>
+</div>
+</section>
+</main>
+
+<!-- ===================================================================== -->
+<!-- VIEW 2: TAB CHUYÊN BIỆT "DỰ BÁO & CHẨN ĐOÁN ĐIỂM CHUẨN 2027" -->
+<!-- ===================================================================== -->
+<section id="viewPredict" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 fade-in">
+
+<!-- BẢNG ĐIỀU KHIỂN MÔ PHỎNG BIẾN SỐ THỰC TẾ 2027 -->
+<div class="bg-white rounded-2xl shadow-sm border border-amber-200/80 overflow-hidden">
+<div class="bg-gradient-to-r from-[#0F2A4A] to-[#1e3a8a] px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+<div class="flex items-center gap-2.5 text-white">
+<span class="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-300 flex items-center justify-center">
+<i class="fa-solid fa-microchip"></i>
+</span>
+<div>
+<h2 class="text-base font-bold">Phòng Giả Lập & Chẩn Đoán Điểm Chuẩn Tuyển Sinh 2027</h2>
+<p class="text-xs text-blue-200">Kết hợp Hồi quy tuyến tính có trọng số (2023–2026) + Biến số phổ điểm & chỉ tiêu thực tế</p>
+</div>
+</div>
+<button onclick="resetSimulators()" class="self-start sm:self-auto px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium text-amber-200 border border-white/15 transition cursor-pointer">
+<i class="fa-solid fa-rotate-left mr-1"></i> Mặc định kịch bản chuẩn
+</button>
+</div>
+
+<div class="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Cột trái: Chọn ngành & Nhập điểm thí sinh -->
+<div class="lg:col-span-5 space-y-4">
+<div>
+<label class="block text-xs font-bold text-slate-700 mb-1.5">1. Chọn ngành mục tiêu cần chẩn đoán</label>
+<select id="simMajorSelect" onchange="updateSimulationDashboard()"
+class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-[#D97706]">
+</select>
+</div>
+
+<div>
+<label class="block text-xs font-bold text-slate-700 mb-1.5">
+2. Nhập điểm dự kiến của bạn <span id="simScaleHint" class="font-normal text-slate-500">(Thang 30)</span>
+</label>
+<div class="relative">
+<input type="number" step="0.05" id="simCandidateScore" oninput="updateSimulationDashboard()"
+placeholder="Nhập điểm thi thử / điểm dự kiến của bạn..."
+class="w-full px-4 py-2.5 bg-amber-50/40 border border-amber-300/80 rounded-xl text-sm font-bold text-[#0F2A4A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-[#D97706]">
+<span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-[#D97706]">điểm</span>
+</div>
+</div>
+
+<!-- Thanh trượt biến số 1: Độ khó đề thi / Phổ điểm -->
+<div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/70 space-y-2">
+<div class="flex items-center justify-between text-xs">
+<span class="font-bold text-slate-700"><i class="fa-solid fa-chart-line text-[#1D4ED8] mr-1"></i> Biến động độ khó đề / Phổ điểm</span>
+<span id="simDifficultyLabel" class="font-bold px-2 py-0.5 rounded-md bg-slate-200 text-slate-700">0.00 điểm</span>
+</div>
+<input type="range" id="simDifficultySlider" min="-1.0" max="1.0" step="0.05" value="0" oninput="updateSimulationDashboard()" class="w-full ai-slider">
+<div class="flex justify-between text-[10px] text-slate-400 font-medium">
+<span>Đề khó hơn (-1.0đ)</span>
+<span>Tương đương 2026</span>
+<span>Đề dễ hơn (+1.0đ)</span>
+</div>
+</div>
+
+<!-- Thanh trượt biến số 2: Biến động chỉ tiêu -->
+<div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/70 space-y-2">
+<div class="flex items-center justify-between text-xs">
+<span class="font-bold text-slate-700"><i class="fa-solid fa-users-gear text-[#D97706] mr-1"></i> Biến động chỉ tiêu tuyển sinh</span>
+<span id="simQuotaLabel" class="font-bold px-2 py-0.5 rounded-md bg-slate-200 text-slate-700">0%</span>
+</div>
+<input type="range" id="simQuotaSlider" min="-20" max="20" step="5" value="0" oninput="updateSimulationDashboard()" class="w-full ai-slider">
+<div class="flex justify-between text-[10px] text-slate-400 font-medium">
+<span>Giảm 20% chỉ tiêu</span>
+<span>Giữ nguyên</span>
+<span>Tăng 20% chỉ tiêu</span>
+</div>
+</div>
+</div>
+
+<!-- Cột phải: Kết quả chẩn đoán, biểu đồ 5 năm & Phân tích Gemini AI -->
+<div class="lg:col-span-7 flex flex-col justify-between space-y-4">
+<!-- Khung chỉ số dự báo 2027 -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+<div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-center">
+<span class="text-[11px] font-semibold text-slate-500 uppercase">Cận dưới an toàn</span>
+<p id="simPredMin" class="text-xl font-bold text-slate-700 mt-1">--</p>
+</div>
+<div class="p-3.5 rounded-xl bg-gradient-to-br from-amber-50 to-orange-50 border-2 border-[#D97706] text-center shadow-xs">
+<span class="text-[11px] font-bold text-[#D97706] uppercase flex items-center justify-center gap-1">
+<i class="fa-solid fa-wand-magic-sparkles"></i> Dự báo chuẩn 2027
+</span>
+<p id="simPredMid" class="text-2xl font-extrabold text-[#0F2A4A] mt-0.5">--</p>
+</div>
+<div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-center">
+<span class="text-[11px] font-semibold text-slate-500 uppercase">Cận trên cạnh tranh</span>
+<p id="simPredMax" class="text-xl font-bold text-slate-700 mt-1">--</p>
+</div>
+</div>
+
+<!-- Đánh giá xác suất trúng tuyển của thí sinh -->
+<div id="simProbabilityBox" class="p-4 rounded-xl bg-blue-50/70 border border-blue-200/80 flex items-center justify-between gap-4">
+<div>
+<span class="text-xs font-bold text-[#0F2A4A] block">Chẩn đoán khả năng trúng tuyển 2027:</span>
+<p id="simProbabilityText" class="text-xs text-slate-600 mt-0.5">Nhập điểm dự kiến của bạn ở ô bên trái để AI tính xác suất đậu và xếp hạng nguyện vọng.</p>
+</div>
+<div id="simProbabilityBadge" class="px-3 py-1.5 rounded-xl bg-slate-200 text-slate-700 text-xs font-bold shrink-0">
+Chưa nhập điểm
+</div>
+</div>
+
+<!-- Biểu đồ 5 năm (2023 - 2027 Dự báo) -->
+<div class="bg-slate-50/80 border border-slate-200/80 rounded-xl p-4">
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs font-bold text-slate-600">Chuỗi điểm chuẩn thực tế (2023–2026) & Dự báo 2027</span>
+<span class="text-[11px] text-[#D97706] font-semibold flex items-center gap-1">
+<span class="w-2.5 h-2.5 rounded-xs border border-dashed border-[#D97706] bg-amber-400/40 inline-block"></span> Cột dự báo AI
+</span>
+</div>
+<div id="simChartContainer" class="pt-2"></div>
+</div>
+
+<!-- Nút gọi Gemini AI Phân tích chiến thuật nguyện vọng -->
+<div class="pt-1">
+<button id="btnRunGeminiTab" onclick="runGeminiDiagnostic('tab')"
+class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#0F2A4A] via-[#1D4ED8] to-[#D97706] hover:opacity-95 text-white font-bold text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 transition cursor-pointer">
+<i class="fa-solid fa-sparkles text-amber-300"></i>
+<span>Phân tích chiến thuật nguyện vọng & Gợi ý ngành tương đương với Gemini AI</span>
+</button>
+</div>
+</div>
+</div>
+
+<!-- Khu vực hiển thị kết quả phân tích chuyên sâu từ Gemini AI -->
+<div id="tabGeminiResultWrapper" class="hidden border-t border-amber-200 bg-amber-50/40 p-5 sm:p-6">
+<div class="flex items-center justify-between mb-3">
+<h3 class="text-sm font-bold text-[#0F2A4A] flex items-center gap-2">
+<span class="w-6 h-6 rounded-lg bg-[#D97706] text-white flex items-center justify-center text-xs">
+<i class="fa-solid fa-robot"></i>
+</span>
+Báo cáo Chẩn đoán & Chiến thuật Nguyện vọng 2027 (Gemini AI)
+</h3>
+<span class="text-[11px] font-medium text-slate-500">Cố vấn tuyển sinh AI</span>
+</div>
+<div id="tabGeminiResultContent" class="prose prose-sm max-w-none text-slate-700 text-xs sm:text-sm leading-relaxed space-y-2 bg-white p-4 rounded-xl border border-amber-200/80 shadow-2xs">
+</div>
+</div>
+</div>
+
+<!-- BẢNG XẾP HẠNG BIẾN ĐỘNG & DỰ BÁO TOÀN BỘ CÁC NGÀNH 2027 -->
+<div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+<div class="p-4 sm:px-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+<div>
+<h3 class="text-base font-bold text-[#0F2A4A]">Bảng tổng hợp dự báo điểm chuẩn 2027 toàn hệ thống</h3>
+<p class="text-xs text-slate-500">Tính toán tự động theo kịch bản phổ điểm & chỉ tiêu bạn đang thiết lập ở trên</p>
+</div>
+</div>
+<div class="overflow-x-auto max-h-[420px]">
+<table class="w-full text-left border-collapse">
+<thead class="sticky top-0 bg-slate-50 z-10 border-b border-slate-200 text-[11px] font-bold uppercase text-slate-500">
+<tr>
+<th class="py-3 px-4 sm:px-6">Trường & Ngành</th>
+<th class="py-3 px-3 text-right">Thực tế 2026</th>
+<th class="py-3 px-3 text-right text-[#D97706]">Dự báo 2027</th>
+<th class="py-3 px-3 text-center">Khoảng an toàn</th>
+<th class="py-3 px-4 sm:px-6 text-right">Thao tác</th>
+</tr>
+</thead>
+<tbody id="simOverviewTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm">
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- FOOTER GHI CHÚ -->
+<footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-slate-400 py-5">
+<p>Hệ thống Tra cứu & Dự báo Điểm chuẩn Đại học Công lập TP.HCM (2023 – 2027). Các số liệu dự báo 2027 được tính toán từ mô hình hồi quy thống kê kết hợp phân tích AI nhằm hỗ trợ thí sinh xếp thứ tự nguyện vọng tối ưu.</p>
+</footer>
+
+<!-- ===================================================================== -->
+<!-- MODAL 1: CHI TIẾT NGÀNH + BIỂU ĐỒ 2023-2027 + PHÂN TÍCH GEMINI AI -->
+<!-- ===================================================================== -->
+<div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/65 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto" onclick="closeModalOnBackdrop(event, 'detailModal')">
+<div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden fade-in my-auto max-h-[92vh] flex flex-col">
+<!-- Modal Header -->
+<div class="bg-gradient-to-r from-[#0F2A4A] to-[#1D4ED8] text-white px-5 sm:px-6 py-4 flex items-start justify-between gap-4 shrink-0">
+<div>
+<span id="modalSchoolBadge" class="inline-block px-2.5 py-0.5 rounded-md bg-white/15 text-blue-100 text-xs font-semibold mb-1"></span>
+<h3 id="modalMajorName" class="text-base sm:text-lg font-bold leading-snug"></h3>
+<p id="modalMajorCode" class="text-xs text-blue-200 mt-0.5"></p>
+</div>
+<button onclick="toggleDetailModal(false)" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition cursor-pointer shrink-0">
+<i class="fa-solid fa-xmark"></i>
+</button>
+</div>
+
+<!-- Modal Body (Scrollable) -->
+<div class="p-5 sm:p-6 space-y-5 overflow-y-auto">
+<!-- Thông tin phương thức & tổ hợp -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200/70 text-xs">
+<div>
+<span class="text-slate-400 block">Phương thức xét tuyển</span>
+<span id="modalMethod" class="font-bold text-slate-800 mt-0.5 block"></span>
+</div>
+<div>
+<span class="text-slate-400 block">Tổ hợp môn / Thang điểm</span>
+<span id="modalCombo" class="font-bold text-slate-800 mt-0.5 block"></span>
+</div>
+</div>
+
+<!-- Biểu đồ cột 5 năm (2023 - 2026 + Dự báo AI 2027) -->
+<div>
+<div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+<h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Biểu đồ điểm chuẩn (2023–2026) & Dự báo AI 2027</h4>
+<span id="modalTrendBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full"></span>
+</div>
+<div id="modalChartContainer" class="bg-slate-50/70 border border-slate-200/80 rounded-xl p-4">
+</div>
+</div>
+
+<!-- Khối chẩn đoán nhanh & Gọi Gemini AI -->
+<div class="bg-gradient-to-br from-amber-50/90 to-orange-50/60 border border-amber-200/90 rounded-xl p-4 space-y-3">
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+<div>
+<h5 class="text-xs font-bold text-[#0F2A4A] flex items-center gap-1.5">
+<i class="fa-solid fa-wand-magic-sparkles text-[#D97706]"></i> Chẩn đoán điểm chuẩn 2027 & Tư vấn nguyện vọng
+</h5>
+<p id="modalPredictSummary" class="text-xs text-slate-600 mt-0.5"></p>
+</div>
+<button id="btnRunGeminiModal" onclick="runGeminiDiagnostic('modal')"
+class="px-3.5 py-2 rounded-xl bg-[#D97706] hover:bg-amber-600 text-white text-xs font-bold shadow-xs flex items-center justify-center gap-1.5 transition shrink-0 cursor-pointer">
+<i class="fa-solid fa-robot"></i>
+<span>Phân tích chiến thuật với Gemini AI</span>
+</button>
+</div>
+
+<!-- Kết quả Gemini AI trong Modal -->
+<div id="modalGeminiResult" class="hidden bg-white rounded-xl p-3.5 border border-amber-200 text-xs text-slate-700 leading-relaxed space-y-2">
+</div>
+</div>
+
+<!-- Tiêu chí phụ & Ghi chú -->
+<div class="bg-blue-50/60 border border-blue-200/70 rounded-xl p-3.5">
+<h5 class="text-xs font-bold text-[#0F2A4A] flex items-center gap-1.5">
+<i class="fa-solid fa-circle-info text-[#1D4ED8]"></i> Tiêu chí phụ & Lưu ý tuyển sinh
+</h5>
+<p id="modalNotes" class="text-xs text-slate-700 mt-1 leading-relaxed"></p>
+</div>
+</div>
+
+<!-- Modal Footer -->
+<div class="px-5 sm:px-6 py-3 bg-slate-50 border-t border-slate-100 flex justify-between items-center shrink-0">
+<button onclick="openCurrentMajorInSimulator()" class="text-xs font-bold text-[#D97706] hover:underline flex items-center gap-1 cursor-pointer">
+<i class="fa-solid fa-sliders"></i> Mở trong Phòng Giả Lập 2027
+</button>
+<button onclick="toggleDetailModal(false)" class="px-4 py-2 rounded-xl bg-[#0F2A4A] hover:bg-slate-800 text-white text-xs font-semibold transition cursor-pointer">
+Đóng cửa sổ
+</button>
+</div>
+</div>
+</div>
+
+<!-- ===================================================================== -->
+<!-- MODAL 2: CỔNG NHẬP LIỆU TỰ ĐỘNG BẰNG AI (AI SMART PARSER - ADMIN) -->
+<!-- ===================================================================== -->
+<div id="smartParserModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto" onclick="closeModalOnBackdrop(event, 'smartParserModal')">
+<div class="bg-white rounded-2xl max-w-4xl w-full shadow-2xl border border-slate-200 overflow-hidden fade-in my-auto max-h-[92vh] flex flex-col">
+<!-- Header -->
+<div class="bg-gradient-to-r from-[#0F2A4A] via-[#1e3a8a] to-[#D97706] text-white px-6 py-4 flex items-center justify-between shrink-0">
+<div class="flex items-center gap-2.5">
+<span class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-amber-300 text-lg">
+<i class="fa-solid fa-robot"></i>
+</span>
+<div>
+<h3 class="text-base sm:text-lg font-bold">Cổng Nhập Liệu Tự Động Bằng Gemini AI (AI Smart Parser)</h3>
+<p class="text-xs text-blue-100">Dán văn bản thô hoặc bảng điểm copy từ báo điện tử / đề án tuyển sinh để AI tự động chuẩn hóa</p>
+</div>
+</div>
+<button onclick="toggleSmartParserModal(false)" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition cursor-pointer">
+<i class="fa-solid fa-xmark"></i>
+</button>
+</div>
+
+<!-- Body -->
+<div class="p-5 sm:p-6 space-y-4 overflow-y-auto">
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900">
+<div>
+<strong>Mẹo sử dụng:</strong> Copy nguyên bảng điểm chuẩn từ VnExpress, Tuổi Trẻ hoặc website trường và dán vào ô dưới đây. AI sẽ tự nhận diện mã trường, tổ hợp và điểm các năm 2023–2026.
+</div>
+<button onclick="fillSampleRawText()" class="px-3 py-1.5 rounded-lg bg-amber-600 text-white font-semibold hover:bg-amber-700 transition shrink-0 cursor-pointer">
+Dán thử dữ liệu mẫu
+</button>
+</div>
+
+<div>
+<label class="block text-xs font-bold text-slate-700 mb-1.5">Dán nội dung bảng điểm chuẩn thô tại đây:</label>
+<textarea id="rawAdmissionInput" rows="5"
+placeholder="Ví dụ: Trường ĐH Ngoại thương Cơ sở II tại TP.HCM (NTS) công bố điểm chuẩn 2026: Kinh tế đối ngoại (7340120) tổ hợp A00, A01, D01 đạt 28.50 điểm (năm 2025 là 28.30, năm 2024 là 28.10, năm 2023 là 27.80)..."
+class="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-[#D97706]"></textarea>
+</div>
+
+<div class="flex flex-wrap items-center justify-between gap-3">
+<div class="text-xs text-slate-500">
+Dữ liệu sau khi thêm sẽ lưu vào bộ nhớ trình duyệt và sẵn sàng để xuất mã nhúng Google Sites.
+</div>
+<button id="btnParseWithAI" onclick="parseRawDataWithGemini()"
+class="px-5 py-2.5 rounded-xl bg-[#0F2A4A] hover:bg-[#1D4ED8] text-white font-bold text-xs sm:text-sm shadow-sm flex items-center gap-2 transition cursor-pointer">
+<i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i>
+<span>Bóc tách & Chuẩn hóa bằng Gemini AI</span>
+</button>
+</div>
+
+<!-- Bảng xem trước dữ liệu AI vừa bóc tách -->
+<div id="parsedPreviewSection" class="hidden space-y-3 pt-2 border-t border-slate-200">
+<div class="flex items-center justify-between">
+<h4 class="text-xs font-bold uppercase tracking-wider text-emerald-700 flex items-center gap-1.5">
+<i class="fa-solid fa-circle-check"></i> Kết quả AI đã chuẩn hóa (<span id="parsedCount">0</span> ngành)
+</h4>
+<button onclick="commitParsedRecords()"
+class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs flex items-center gap-1.5 transition cursor-pointer">
+<i class="fa-solid fa-plus"></i> Lưu vào cơ sở dữ liệu web
+</button>
+</div>
+
+<div class="overflow-x-auto border border-slate-200 rounded-xl">
+<table class="w-full text-left border-collapse text-xs">
+<thead class="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold">
+<tr>
+<th class="py-2.5 px-3">Trường</th>
+<th class="py-2.5 px-3">Mã & Tên ngành</th>
+<th class="py-2.5 px-3">Phương thức / Tổ hợp</th>
+<th class="py-2.5 px-2 text-right">2023</th>
+<th class="py-2.5 px-2 text-right">2024</th>
+<th class="py-2.5 px-2 text-right">2025</th>
+<th class="py-2.5 px-2 text-right text-[#1D4ED8]">2026</th>
+</tr>
+</thead>
+<tbody id="parsedPreviewBody" class="divide-y divide-slate-100"></tbody>
+</table>
+</div>
+</div>
+</div>
+
+<!-- Footer -->
+<div class="px-6 py-3 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 shrink-0">
+<button onclick="resetCustomDatabase()" class="text-xs text-rose-600 hover:underline font-medium cursor-pointer">
+<i class="fa-solid fa-trash-can mr-1"></i> Khôi phục dữ liệu gốc mặc định
+</button>
+<button onclick="toggleSmartParserModal(false)" class="px-4 py-2 rounded-xl bg-slate-800 text-white text-xs font-semibold cursor-pointer">
+Đóng
+</button>
+</div>
+</div>
+</div>
+
+<!-- ===================================================================== -->
+<!-- MODAL 3: CẤU HÌNH GEMINI API KEY CÁ NHÂN (CHO GOOGLE SITES) -->
+<!-- ===================================================================== -->
+<div id="apiKeyModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/65 backdrop-blur-xs p-4" onclick="closeModalOnBackdrop(event, 'apiKeyModal')">
+<div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden fade-in">
+<div class="bg-[#0F2A4A] text-white px-5 py-4 flex items-center justify-between">
+<h3 class="text-sm sm:text-base font-bold flex items-center gap-2">
+<i class="fa-solid fa-key text-amber-400"></i> Cấu hình Gemini API Key
+</h3>
+<button onclick="toggleApiKeyModal(false)" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer">
+<i class="fa-solid fa-xmark"></i>
+</button>
+</div>
+<div class="p-5 space-y-3 text-xs text-slate-600">
+<p>Trong môi trường xem trước này, hệ thống AI hoạt động tự động. Khi bạn xuất mã nhúng sang <strong>Google Sites</strong> riêng, bạn có thể nhập Gemini API Key miễn phí từ Google AI Studio để kích hoạt đầy đủ tính năng AI:</p>
+<div>
+<label class="block font-bold text-slate-700 mb-1">Gemini API Key (Lưu an toàn trên trình duyệt của bạn):</label>
+<input type="password" id="customGeminiApiKeyInput" placeholder="AIzaSy..."
+class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:border-[#1D4ED8]">
+</div>
+<div class="flex justify-end gap-2 pt-2">
+<button onclick="clearCustomApiKey()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold cursor-pointer">
+Xóa Key
+</button>
+<button onclick="saveCustomApiKey()" class="px-4 py-2 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 text-white font-semibold cursor-pointer">
+Lưu cấu hình
+</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ===================================================================== -->
+<!-- MODAL 4: HƯỚNG DẪN NHÚNG VÀO GOOGLE SITES -->
+<!-- ===================================================================== -->
+<div id="guideModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4" onclick="closeModalOnBackdrop(event, 'guideModal')">
+<div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden fade-in">
+<div class="bg-[#1D4ED8] text-white px-6 py-4 flex items-center justify-between">
+<h3 class="text-base font-bold flex items-center gap-2">
+<i class="fa-brands fa-google"></i> Hướng dẫn nhúng vào Google Sites
+</h3>
+<button onclick="toggleGuideModal(false)" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition cursor-pointer">
+<i class="fa-solid fa-xmark"></i>
+</button>
+</div>
+<div class="p-6 space-y-4 text-sm text-slate-600">
+<ol class="list-decimal list-inside space-y-2.5">
+<li>Nhấn nút <strong class="text-slate-900">"Xuất mã Google Sites"</strong> trên thanh tiêu đề (mã xuất ra đã bao gồm toàn bộ dữ liệu mới nhất bạn vừa thêm bằng AI).</li>
+<li>Mở trình chỉnh sửa trang <strong>Google Sites</strong> của bạn → chọn tab <strong>Chèn (Insert)</strong> → nhấn <strong>Nhúng (Embed)</strong> <code></></code>.</li>
+<li>Chọn tab <strong>Nhúng mã (Embed code)</strong>, dán mã nguồn và nhấn <strong>Chèn (Insert)</strong>.</li>
+<li>Kéo khung nhúng rộng 12 cột và cao khoảng <code>950px - 1150px</code> để trải nghiệm mượt mà trên cả máy tính và điện thoại.</li>
+</ol>
+<div class="pt-2 flex justify-end gap-2">
+<button onclick="copyFullHtmlToClipboard(); toggleGuideModal(false);" class="px-4 py-2 rounded-xl bg-[#1D4ED8] text-white text-xs font-semibold hover:bg-blue-800 transition cursor-pointer">
+Sao chép mã ngay
+</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- TOAST THÔNG BÁO -->
+<div id="toastNotification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+<div class="bg-[#0F2A4A] text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-3 text-xs sm:text-sm font-medium">
+<span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+<i class="fa-solid fa-check"></i>
+</span>
+<span id="toastMessage">Thao tác thành công!</span>
+</div>
+</div>
+
+<!-- ===================================================================== -->
+<!-- JAVASCRIPT: DỮ LIỆU + THUẬT TOÁN HỒI QUY + TÍCH HỢP GEMINI AI -->
+<
